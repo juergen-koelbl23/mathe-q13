@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematik Q13 – Übungsaufgaben</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  :root { --accent: #e8a33d; --bg: #f7f5f0; --card: #fff; --text: #222; --muted: #666; --sol: #eef6ee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: var(--accent); color: #fff; padding: 1rem 2rem; position: sticky; top: 0; z-index: 10;
+           display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  header h1 { font-size: 1.2rem; margin: 0; }
+  nav button, .tools button { border: 0; border-radius: 6px; padding: .45rem .9rem; cursor: pointer; font-size: .95rem;
+           background: rgba(255,255,255,.25); color: #fff; }
+  nav button.active { background: #fff; color: var(--accent); font-weight: 600; }
+  .tools { margin-left: auto; display: flex; gap: .5rem; }
+  main { max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+  #content h1 { border-bottom: 3px solid var(--accent); padding-bottom: .3rem; }
+  #content h2 { margin-top: 2.5rem; color: #b5741a; }
+  #content hr { border: 0; border-top: 1px solid #ddd; margin: 2rem 0; }
+  #content p { background: var(--card); padding: .8rem 1.1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  #content table { border-collapse: collapse; background: var(--card); margin: 1rem 0; }
+  #content td, #content th { border: 1px solid #ddd; padding: .4rem .7rem; }
+  details { margin: -.4rem 0 1.2rem; }
+  details summary { cursor: pointer; color: #2e7d32; font-weight: 600; padding: .3rem .2rem; user-select: none; }
+  details[open] summary { margin-bottom: .3rem; }
+  details > p { background: var(--sol) !important; border-left: 4px solid #4caf50; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  .error { color: #b00020; background: #fff; padding: 1rem; border-radius: 8px; }
+  @media print {
+    header { display: none; }
+    body { background: #fff; }
+    #content p { box-shadow: none; padding: .2rem 0; }
+    body.print-tasks details { display: none; }
+    body.print-solutions details { display: block; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mathematik Q13</h1>
+  <nav id="nav"></nav>
+  <div class="tools">
+    <button id="toggle">Alle Lösungen zeigen</button>
+    <button id="printTasks" title="Nur Aufgaben drucken / als PDF speichern">Arbeitsblatt drucken</button>
+    <button id="printSol" title="Aufgaben mit Lösungen drucken">Mit Lösungen drucken</button>
+  </div>
+</header>
+<main><div id="content">Lade …</div></main>
+
+<script>
+const FILES = [
+  { title: "I Integral",          file: "Q13/I_Flaecheninhalt_und_bestimmtes_Integral.md" },
+  { title: "II Normalverteilung", file: "Q13/II_Normalverteilung.md" },
+  { title: "III Geometrie",       file: "Q13/III_Geraden_und_Ebenen_im_Raum.md" },
+];
+
+marked.setOptions({ breaks: true });
+
+// LaTeX vor dem Markdown-Parser schützen, danach mit KaTeX rendern
+function renderMarkdown(md) {
+  const math = [];
+  md = md.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, display, inline) => {
+    math.push({ tex: display ?? inline, display: display !== undefined });
+    return `@@MATH${math.length - 1}@@`;
+  });
+  return marked.parse(md).replace(/@@MATH(\d+)@@/g, (_, i) =>
+    katex.renderToString(math[i].tex, { displayMode: math[i].display, throwOnError: false }));
+}
+
+// Alles ab "Lösung" bis zur nächsten Aufgabe/Überschrift in ein aufklappbares <details> packen
+function makeSolutionsCollapsible(root) {
+  const isSolutionStart = el => el.tagName === "P" && /^Lösung/.test(el.firstElementChild?.textContent ?? "")
+                                && el.firstChild === el.firstElementChild;
+  const isStop = el => ["H1", "H2", "H3", "HR"].includes(el.tagName) ||
+                       (el.tagName === "P" && /^Aufgabe/.test(el.querySelector("strong")?.textContent ?? "")
+                        && el.firstChild === el.firstElementChild);
+  for (const start of [...root.children].filter(isSolutionStart)) {
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "Lösung anzeigen";
+    details.appendChild(summary);
+    // "Lösung"-Label aus dem Absatz entfernen (+ evtl. folgenden Zeilenumbruch)
+    start.firstElementChild.remove();
+    if (start.firstChild?.nodeName === "BR") start.firstChild.remove();
+    start.before(details);
+    let el = start;
+    while (el && !isStop(el)) {
+      const next = el.nextElementSibling;
+      details.appendChild(el);
+      el = next;
+    }
+    details.addEventListener("toggle", () =>
+      summary.textContent = details.open ? "Lösung ausblenden" : "Lösung anzeigen");
+  }
+}
+
+async function load(idx) {
+  const content = document.getElementById("content");
+  document.querySelectorAll("#nav button").forEach((b, i) => b.classList.toggle("active", i === idx));
+  try {
+    const res = await fetch(FILES[idx].file);
+    if (!res.ok) throw new Error(res.status + " " + res.statusText);
+    content.innerHTML = renderMarkdown(await res.text());
+    makeSolutionsCollapsible(content);
+    allOpen = false;
+    document.getElementById("toggle").textContent = "Alle Lösungen zeigen";
+    location.hash = idx;
+    window.scrollTo(0, 0);
+  } catch (e) {
+    content.innerHTML = `<div class="error">Datei konnte nicht geladen werden (${e.message}).<br>
+      Bitte die Seite über einen lokalen Webserver öffnen, z.&nbsp;B. <code>python -m http.server</code>
+      im Projektordner und dann <code>http://localhost:8000/</code>.</div>`;
+  }
+}
+
+let allOpen = false;
+document.getElementById("toggle").onclick = () => {
+  allOpen = !allOpen;
+  document.querySelectorAll("details").forEach(d => d.open = allOpen);
+  document.getElementById("toggle").textContent = allOpen ? "Alle Lösungen ausblenden" : "Alle Lösungen zeigen";
+};
+function printMode(cls, open) {
+  const states = [...document.querySelectorAll("details")].map(d => d.open);
+  document.querySelectorAll("details").forEach(d => d.open = open);
+  document.body.className = cls;
+  window.print();
+  document.body.className = "";
+  document.querySelectorAll("details").forEach((d, i) => d.open = states[i]);
+}
+document.getElementById("printTasks").onclick = () => printMode("print-tasks", false);
+document.getElementById("printSol").onclick = () => printMode("print-solutions", true);
+
+const nav = document.getElementById("nav");
+FILES.forEach((f, i) => {
+  const b = document.createElement("button");
+  b.textContent = f.title;
+  b.onclick = () => load(i);
+  nav.appendChild(b);
+});
+load(Math.min(parseInt(location.hash.slice(1)) || 0, FILES.length - 1));
+</script>
+</body>
+</html>
