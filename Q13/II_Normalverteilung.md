@@ -46,11 +46,81 @@ Varianz am einfachsten über den **Verschiebungssatz** $\mathrm{Var}(X) = E(X^2)
 $E(X^2) = \displaystyle\int_0^2 x^2\cdot\tfrac12x\,dx = \left[\tfrac18x^4\right]_0^2 = 2$
 $\mathrm{Var}(X) = 2 - \left(\tfrac43\right)^2 = \tfrac{18}{9} - \tfrac{16}{9} = \tfrac29$, $\ \sigma = \tfrac{\sqrt2}{3} \approx 0{,}47$
 
+**Aufgabe 1.3 (Histogramm und Verteilungsfunktion – diskret)**
+Eine faire Münze wird viermal geworfen; $X$ ist die Anzahl von „Kopf“. Die Abbildung zeigt das Histogramm der Verteilung.
+![Histogramm der Binomialverteilung n = 4, p = 0,5](Q13/img/II_histogramm_binomial.svg)
+a) Erläutere, wie die Werte im Histogramm zustande kommen und wie man Wahrscheinlichkeiten abliest.
+b) Bestimme die kumulative Verteilungsfunktion $F(x) = P(X \le x)$ und skizziere ihren Graphen.
+c) Berechne $P(1 \le X \le 3)$ mithilfe von $F$.
+
+**Lösung**
+a) Jeder der $2^4 = 16$ möglichen Wurfverläufe (z. B. KZKK) hat die Wahrscheinlichkeit $\tfrac1{16}$. Für $X = k$ gibt es $\binom4k$ Verläufe, also $P(X = k) = \binom4k\cdot\tfrac1{16}$:
+$P(X=0) = \tfrac1{16}$, $P(X=1) = \tfrac4{16}$, $P(X=2) = \tfrac6{16}$, $P(X=3) = \tfrac4{16}$, $P(X=4) = \tfrac1{16}$
+Im **Histogramm** steht über jedem Wert $k$ ein Balken der Breite 1. Seine Höhe – und damit auch seine **Fläche** – ist $P(X = k)$. Alle Balken zusammen haben die Fläche 1. Die Vorstellung „Wahrscheinlichkeit = Fläche“ ist genau die Brücke zu den stetigen Zufallsgrößen.
+
+b) **Kumulieren** heißt aufsummieren: $F(x)$ ist die Wahrscheinlichkeit für „höchstens $x$“.
+$F(0) = \tfrac1{16}$, $\ F(1) = \tfrac1{16} + \tfrac4{16} = \tfrac5{16}$, $\ F(2) = \tfrac{11}{16}$, $\ F(3) = \tfrac{15}{16}$, $\ F(4) = 1$
+Zwischen den ganzen Zahlen kommt nichts hinzu – $F$ bleibt konstant. An jeder Stelle $k$ springt $F$ um $P(X = k)$ nach oben. Es entsteht eine **Treppenfunktion** (für $x < 0$ ist $F(x) = 0$, für $x \ge 4$ ist $F(x) = 1$):
+![Treppenfunktion F](Q13/img/II_verteilungsfunktion_diskret.svg)
+(Gefüllter Punkt: Dieser Wert gehört dazu; leerer Punkt: gehört nicht dazu.)
+
+c) „Höchstens 3“ minus „höchstens 0“ lässt genau die Werte 1, 2, 3 übrig:
+$P(1 \le X \le 3) = F(3) - F(0) = \tfrac{15}{16} - \tfrac1{16} = \tfrac{14}{16} = \tfrac78$
+Kontrolle direkt: $\tfrac{4 + 6 + 4}{16} = \tfrac{14}{16}$ ✓
+**Typischer Fehler:** $F(3) - F(1)$ – damit würde der Wert 1 fehlen. Bei diskreten Größen gilt $P(a \le X \le b) = F(b) - F(a - 1)$.
+
+**Aufgabe 1.4 (Verteilungsfunktion – stetig)**
+Betrachte wieder die Zufallsgröße $X$ aus Aufgabe 1.2 mit der Dichte $f(x) = \tfrac12x$ auf $[0;2]$.
+a) Bestimme die Verteilungsfunktion $F(x) = P(X \le x)$.
+b) Berechne $P(0{,}5 \le X \le 1{,}5)$ mithilfe von $F$.
+c) Bestimme den Median $m$, also den Wert mit $P(X \le m) = 0{,}5$.
+d) Beschreibe den Zusammenhang zwischen den Graphen von $f$ und $F$.
+
+**Lösung**
+**Idee:** Bei stetigen Größen ist $F(x)$ die **Fläche unter der Dichte links von $x$**:
+$$F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt$$
+$F$ ist also eine **Integralfunktion** der Dichte – hier trifft Kapitel I auf Kapitel II.
+
+a) Für $x < 0$: noch keine Fläche → $F(x) = 0$.
+Für $0 \le x \le 2$: $F(x) = \displaystyle\int_0^x \tfrac12t\,dt = \left[\tfrac14t^2\right]_0^x = \tfrac14x^2$
+Für $x > 2$: die ganze Fläche → $F(x) = 1$.
+
+b) $P(0{,}5 \le X \le 1{,}5) = F(1{,}5) - F(0{,}5) = \tfrac{2{,}25}{4} - \tfrac{0{,}25}{4} = 0{,}5$
+Bei stetigen Größen ist $P(X = 0{,}5) = 0$, deshalb gilt hier einfach $F(b) - F(a)$ (anders als in 1.3c).
+
+c) $\tfrac14m^2 = 0{,}5 \Rightarrow m^2 = 2 \Rightarrow m = \sqrt2 \approx 1{,}41$
+Die Hälfte aller Werte ist kleiner als 1,41. Der Median ist hier etwas größer als der Erwartungswert $\tfrac43 \approx 1{,}33$, weil die Verteilung nicht symmetrisch ist.
+
+d)
+![Dichte f und Verteilungsfunktion F](Q13/img/II_stetig_dichte_verteilung.svg)
+- Nach dem Hauptsatz gilt $F' = f$: Die Dichte ist die **Steigung** der Verteilungsfunktion.
+- $F$ steigt von 0 auf 1 und fällt nie (Flächen kommen nur hinzu).
+- Wo $f$ groß ist, steigt $F$ steil (viele Werte in diesem Bereich); wo $f = 0$ ist, bleibt $F$ waagrecht.
+- Anders als im diskreten Fall hat $F$ **keine Sprünge**, weil einzelne Werte die Wahrscheinlichkeit 0 haben.
+- Die blaue Fläche in der Abbildung ist $P(0{,}5 \le X \le 1{,}5) = 0{,}5$ – an $F$ liest man denselben Wert als Höhenunterschied ab.
+
 ---
 
 ## 2 Die Analysis der Gauß'schen Glockenfunktion
 
-**Aufgabe 2.1**
+**Aufgabe 2.1 (Warum ist die Normalverteilung so wichtig?)**
+a) Misst man die Körpergröße vieler Personen, das Gewicht vieler Brezen oder wiederholt dieselbe Länge mit einem Maßband, ergeben sich fast immer **glockenförmige** Histogramme. Gib dafür eine plausible Erklärung.
+b) Die Abbildung zeigt das Histogramm der Binomialverteilung mit $n = 50$, $p = 0{,}4$ und eine Glockenkurve. Bestimme $\mu$ und $\sigma$ und beschreibe, was du beobachtest.
+![Histogramm B(50; 0,4) mit Glockenkurve](Q13/img/II_histogramm_glocke.svg)
+
+**Lösung**
+a) Solche Messwerte werden von **vielen kleinen, voneinander unabhängigen Zufallseinflüssen** bestimmt, die sich addieren:
+- Körpergröße: viele Gene, Ernährung, Schlaf, Krankheiten, …
+- Brezengewicht: Teigportion, Feuchtigkeit, Backzeit, Ofenposition, …
+- Messfehler: Ablesen, Anlegen des Maßbands, Temperatur, …
+Die meisten Einflüsse heben sich teilweise gegenseitig auf → Werte nahe am Mittelwert sind **am häufigsten**. Dass fast alle Einflüsse in dieselbe Richtung wirken, ist selten → **extreme Werte sind selten**. Weil Abweichungen nach oben und unten etwa gleich wahrscheinlich sind, ist das Histogramm **symmetrisch**. Zusammen ergibt das die Glockenform.
+(Mathematisch steckt der *zentrale Grenzwertsatz* dahinter: Eine Summe vieler unabhängiger Zufallsgrößen ist annähernd normalverteilt.)
+
+b) $\mu = n\cdot p = 50\cdot0{,}4 = 20$, $\ \sigma = \sqrt{n\cdot p\cdot(1 - p)} = \sqrt{50\cdot0{,}4\cdot0{,}6} = \sqrt{12} \approx 3{,}46$
+Beobachtung: Das Histogramm passt sehr gut unter die Glockenkurve mit denselben Werten $\mu$ und $\sigma$. Das ist kein Zufall: Die Trefferzahl $X$ ist selbst eine **Summe** von 50 unabhängigen Einzelversuchen (jeweils 0 oder 1 Treffer) – genau die Situation aus a).
+Die Glockenkurve hat ihr Maximum bei $\mu = 20$ und Wendestellen bei $\mu \pm \sigma \approx 16{,}5$ und $23{,}5$.
+
+**Aufgabe 2.2**
 Untersuche $\varphi(x) = \dfrac{1}{\sqrt{2\pi}}\,e^{-\frac12x^2}$ auf Symmetrie, Verhalten für $x\to\pm\infty$, Extrem- und Wendepunkte.
 
 **Lösung**
@@ -69,7 +139,7 @@ $\varphi''(x)$ mit Produktregel aus $-x\cdot\varphi(x)$: $\ \varphi''(x) = -\var
 **Wendepunkte:** $\varphi''(x) = 0 \Leftrightarrow x^2 - 1 = 0 \Leftrightarrow x = \pm1$. Der Faktor $(x^2 - 1)$ wechselt dort das Vorzeichen → Wendepunkte $W_{1,2}\left(\pm1\,\big|\,\tfrac1{\sqrt{2\pi e}}\right) \approx (\pm1\,|\,0{,}242)$
 Bedeutung: Die Wendestellen liegen genau bei $\mu\pm\sigma$. Dort geht die Glocke von „rechtsgekrümmt“ (oben) zu „linksgekrümmt“ (Ausläufer) über.
 
-**Aufgabe 2.2**
+**Aufgabe 2.3**
 Gib für die Glockenfunktion $\varphi_{\mu;\sigma}(x) = \dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac12\left(\frac{x-\mu}{\sigma}\right)^2}$ mit $\mu = 5$, $\sigma = 2$ Hochpunkt und Wendestellen an.
 
 **Lösung**
@@ -77,11 +147,59 @@ Gib für die Glockenfunktion $\varphi_{\mu;\sigma}(x) = \dfrac{1}{\sigma\sqrt{2\
 - Verschiebung um $\mu$ nach rechts (wegen $x - \mu$),
 - Streckung in x-Richtung um den Faktor $\sigma$ (wegen $\tfrac{\ldots}{\sigma}$),
 - Stauchung in y-Richtung um den Faktor $\tfrac1\sigma$ (Vorfaktor), damit die Fläche weiterhin 1 bleibt.
-Daher übertragen sich die Ergebnisse aus 2.1 direkt: Hochpunkt bei $x = \mu$, Wendestellen bei $\mu\pm\sigma$.
+Daher übertragen sich die Ergebnisse aus 2.2 direkt: Hochpunkt bei $x = \mu$, Wendestellen bei $\mu\pm\sigma$.
 
 Hochpunkt bei $x = 5$, Höhe $\varphi_{5;2}(5) = \tfrac{1}{2\sqrt{2\pi}}\cdot e^0 \approx 0{,}199$ (halb so hoch wie bei $\sigma = 1$)
 Wendestellen: $x = 5 - 2 = 3$ und $x = 5 + 2 = 7$
 Merke: Größeres $\sigma$ → flachere, breitere Glocke; kleineres $\sigma$ → schmale, hohe Glocke.
+
+**Aufgabe 2.4 (Erwartungswert und Standardabweichung ablesen)**
+Gib jeweils $\mu$ und $\sigma$ der zugehörigen Normalverteilung an.
+a) $f(x) = \dfrac{1}{3\sqrt{2\pi}}\,e^{-\frac{(x - 10)^2}{18}}$  b) $g(x) = \dfrac{1}{\sqrt{8\pi}}\,e^{-\frac{(x + 2)^2}{8}}$  c) die Dichtefunktion in der Abbildung:
+![Glockenkurve zum Ablesen](Q13/img/II_glocke_ablesen.svg)
+
+**Lösung**
+**Vergleich mit der allgemeinen Form:** Die Dichte lässt sich auch so schreiben (wegen $\tfrac12\left(\tfrac{x-\mu}{\sigma}\right)^2 = \tfrac{(x-\mu)^2}{2\sigma^2}$):
+$$\varphi_{\mu;\sigma}(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x - \mu)^2}{2\sigma^2}}$$
+- $\mu$ ist die Zahl, die **von $x$ abgezogen** wird.
+- $\sigma$ steckt zweimal im Term: im Nenner des Exponenten ($2\sigma^2$) und im Vorfaktor. Beide müssen zusammenpassen – eine gute Kontrolle.
+
+a) $x - 10$ → $\mu = 10$. $\ 2\sigma^2 = 18 \Rightarrow \sigma^2 = 9 \Rightarrow \sigma = 3$. Kontrolle Vorfaktor: $\tfrac{1}{3\sqrt{2\pi}}$ ✓
+
+b) $x + 2 = x - (-2)$ → $\mu = -2$ (**Vorzeichen beachten!**). $\ 2\sigma^2 = 8 \Rightarrow \sigma = 2$.
+Kontrolle Vorfaktor: $\tfrac{1}{2\sqrt{2\pi}} = \tfrac{1}{\sqrt{4\cdot2\pi}} = \tfrac{1}{\sqrt{8\pi}}$ ✓
+
+c) Das Maximum liegt bei $x = 50$ → $\mu = 50$.
+Für $\sigma$ gibt es zwei Wege:
+- **Wendestellen** liegen bei $\mu \pm \sigma$. Am Graphen wechselt die Krümmung etwa bei 45 und 55 → $\sigma = 5$.
+- **Maximalwert** $\tfrac{1}{\sigma\sqrt{2\pi}}$: abgelesen etwa $0{,}08$ → $\sigma \approx \tfrac{1}{0{,}08\cdot\sqrt{2\pi}} \approx \tfrac{1}{0{,}08\cdot2{,}507} \approx 5$ ✓
+Der zweite Weg ist meist genauer, weil man Wendestellen schlecht ablesen kann.
+
+**Aufgabe 2.5 (Eigenschaften der Verteilungsfunktion)**
+Die Abbildung zeigt die Verteilungsfunktion $\Phi(z) = P(Z \le z)$ der Standardnormalverteilung.
+![Verteilungsfunktion Phi](Q13/img/II_phi.svg)
+a) Begründe, dass $\Phi$ streng monoton steigt und nur Werte zwischen 0 und 1 annimmt. Gib die Grenzwerte für $z \to \pm\infty$ an.
+b) Begründe, dass $\Phi(0) = 0{,}5$ gilt und $\Phi$ bei $z = 0$ eine Wendestelle hat.
+c) Begründe die Formel $\Phi(-z) = 1 - \Phi(z)$ und berechne damit $\Phi(-1)$.
+d) Bestimme mithilfe der Abbildung $P(-1 \le Z \le 1)$.
+
+**Lösung**
+**Grundlage:** $\Phi(z) = \displaystyle\int_{-\infty}^z \varphi(t)\,dt$ ist die **Fläche unter der Glocke links von $z$**. Nach dem Hauptsatz gilt $\Phi' = \varphi$.
+
+a) Da $\varphi(z) > 0$ für alle $z$, ist $\Phi'(z) > 0$ → streng monoton steigend.
+$\Phi(z)$ ist eine Wahrscheinlichkeit, liegt also zwischen 0 und 1:
+$\lim\limits_{z\to-\infty}\Phi(z) = 0$ (links ist keine Fläche mehr), $\ \lim\limits_{z\to\infty}\Phi(z) = 1$ (ganze Fläche).
+
+b) Die Glocke ist symmetrisch zur y-Achse → links von 0 liegt genau die Hälfte der Gesamtfläche: $\Phi(0) = 0{,}5$.
+Wendestelle: $\Phi'' = \varphi'$, und $\varphi'(0) = 0$ mit Vorzeichenwechsel (Hochpunkt der Glocke). Bei $z = 0$ ist $\Phi$ also **am steilsten** – dort liegen die meisten Werte.
+
+c) Wegen der Symmetrie ist die Fläche **links von $-z$** genauso groß wie die Fläche **rechts von $z$**. Die Fläche rechts von $z$ ist „Gesamtfläche minus Fläche links“ $= 1 - \Phi(z)$. Also $\Phi(-z) = 1 - \Phi(z)$.
+$\Phi(-1) = 1 - \Phi(1) \approx 1 - 0{,}841 = 0{,}159$ ✓ (passt zur Abbildung)
+Deshalb enthalten Tabellen meist nur positive $z$-Werte.
+
+d) $P(-1 \le Z \le 1) = \Phi(1) - \Phi(-1) \approx 0{,}841 - 0{,}159 = 0{,}682$ – das ist die **1σ-Regel** (≈ 68,3 %).
+
+**Für beliebige Normalverteilungen** gilt $P(X \le x) = \Phi\left(\tfrac{x - \mu}{\sigma}\right)$. Die Verteilungsfunktion ist dieselbe S-Kurve, nur um $\mu$ verschoben und um $\sigma$ gestreckt – das ist der Grund, warum die Standardisierung in Abschnitt 3 funktioniert.
 
 ---
 
@@ -176,6 +294,8 @@ Umgekehrt: Etwa 4,6 % der Flaschen liegen außerhalb, davon wegen der Symmetrie 
 ---
 
 ## Exkursion: Der Satz von de Moivre-Laplace
+
+> ➕ **Zusatz – über den Lehrplan hinaus:** Der Satz von de Moivre-Laplace und die Stetigkeitskorrektur stehen nicht im LehrplanPLUS für die 13. Klasse (im Buch eine Exkursion). Die Grundidee – Binomialverteilungen sehen für großes $n$ glockenförmig aus – kommt aber in Aufgabe 2.1 vor.
 
 **Aufgabe E.1**
 Eine faire Münze wird 100-mal geworfen. Schätze $P(X \le 55)$ für die Anzahl $X$ von „Kopf“ ab – mit und ohne Stetigkeitskorrektur – und vergleiche mit dem exakten Wert $0{,}8644$.

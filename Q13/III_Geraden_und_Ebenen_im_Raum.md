@@ -34,7 +34,12 @@ Gleichung III enthält nur $r$ → $r = 2$. Eingesetzt in I: $2 + 2s = 4 \Righta
 **Probe in II** (wichtig – erst sie entscheidet!): $2\cdot2 - 1 = 3$ ✓
 Also gilt $\vec c = 2\vec a + \vec b$ → die Vektoren sind **linear abhängig**.
 
-**Verfahren 2 – Determinante (verwendet in b)**
+b) mit Verfahren 1: Ansatz $\vec c = r\vec a + s\vec b$:
+$\text{I:}\ \ r = 1$, $\ \text{II:}\ \ s = 1$, $\ \text{III:}\ \ r + s = 0$ → $1 + 1 = 0$ ✗ Widerspruch.
+$\vec c$ lässt sich also nicht aus $\vec a, \vec b$ erzeugen, und $\vec a, \vec b$ sind nicht parallel → **linear unabhängig**.
+
+**Verfahren 2 – Determinante (hier zur Kontrolle von b)**
+➕ *Zusatz – über den Lehrplan hinaus:* Die Determinante steht nicht im LehrplanPLUS; Verfahren 1 genügt immer. Sie ist aber eine schnelle Kontrolle.
 Man schreibt die drei Vektoren als Spalten in eine $3\times3$-Matrix und berechnet deren Determinante.
 - $\det \ne 0$ → **linear unabhängig**
 - $\det = 0$ → **linear abhängig**
@@ -53,15 +58,17 @@ $\det = -2 \ne 0$ → **linear unabhängig**.
 Für welches $t$ sind $(1, 2, t)$, $(2, 1, 1)$, $(0, 3, 1)$ linear abhängig?
 
 **Lösung**
-**Idee:** Hier ist die Determinante ideal – sie liefert eine Gleichung für $t$. Linear abhängig heißt $\det = 0$.
+**Weg mit Verfahren 1 (Lehrplan):** Da $(2,1,1)$ und $(0,3,1)$ nicht parallel sind, sind die drei Vektoren genau dann abhängig, wenn $(1,2,t) = r\,(2,1,1) + s\,(0,3,1)$ lösbar ist:
+I: $2r = 1 \Rightarrow r = \tfrac12$; II: $r + 3s = 2 \Rightarrow s = \tfrac12$; III: $t = r + s = 1$
+→ Für $t = 1$ linear abhängig, für alle anderen $t$ unabhängig.
+
+**Weg mit der Determinante** (➕ Zusatz): Sie liefert direkt eine Gleichung für $t$, denn linear abhängig heißt $\det = 0$.
 
 Sarrus (Vektoren als Spalten):
 $$\det\begin{pmatrix} 1 & 2 & 0\\ 2 & 1 & 3\\ t & 1 & 1\end{pmatrix} = 1\cdot1\cdot1 + 2\cdot3\cdot t + 0\cdot2\cdot1 - (t\cdot1\cdot0 + 1\cdot3\cdot1 + 1\cdot2\cdot2) = 1 + 6t - 7 = 6t - 6$$
 $6t - 6 = 0 \Rightarrow t = 1$
 
-**Probe mit Verfahren 1:** $(1,2,1) = r\,(2,1,1) + s\,(0,3,1)$
-I: $2r = 1 \Rightarrow r = \tfrac12$; II: $\tfrac12 + 3s = 2 \Rightarrow s = \tfrac12$; III: $\tfrac12 + \tfrac12 = 1$ ✓
-Für $t = 1$ sind die Vektoren also abhängig, für alle anderen $t$ unabhängig.
+Beide Wege liefern $t = 1$; für $t = 1$ gilt $(1,2,1) = \tfrac12(2,1,1) + \tfrac12(0,3,1)$.
 
 ---
 
@@ -181,6 +188,12 @@ $$\vec u\times\vec v = \begin{pmatrix} u_2v_3 - u_3v_2\\ u_3v_1 - u_1v_3\\ u_1v_
 $\vec n = (2, 1, -2)\times(-1, 2, -1) = \big(1\cdot(-1) - (-2)\cdot2,\ \ (-2)\cdot(-1) - 2\cdot(-1),\ \ 2\cdot2 - 1\cdot(-1)\big) = (3, 4, 5)$
 **Probe** (Skalarprodukt muss 0 sein): $\vec n\cdot\vec{AB} = 6 + 4 - 10 = 0$ ✓, $\vec n\cdot\vec{AC} = -3 + 8 - 5 = 0$ ✓
 
+**Alternative ohne Vektorprodukt** (falls es im Unterricht nicht behandelt wurde): Man sucht $\vec n = (a, b, c)$ mit $\vec n\cdot\vec{AB} = 0$ und $\vec n\cdot\vec{AC} = 0$:
+I: $2a + b - 2c = 0$, II: $-a + 2b - c = 0$
+Zwei Gleichungen, drei Unbekannte → eine Unbekannte frei wählen, z. B. $c = 5$:
+I: $2a + b = 10$, II: $-a + 2b = 5 \Rightarrow a = 2b - 5$; in I: $4b - 10 + b = 10 \Rightarrow b = 4,\ a = 3$ → $\vec n = (3, 4, 5)$ ✓
+(Jede andere Wahl von $c \ne 0$ liefert ein Vielfaches – ebenfalls ein gültiger Normalenvektor.)
+
 Normalenform: $(3, 4, 5)\cdot\big(\vec X - (1, 0, 2)\big) = 0$
 Koordinatenform: Links stehen die Koordinaten von $\vec n$, rechts $d = \vec n\cdot\vec A = 3\cdot1 + 4\cdot0 + 5\cdot2 = 13$:
 $E:\ 3x_1 + 4x_2 + 5x_3 = 13$
@@ -190,6 +203,24 @@ Kontrolle mit den anderen Punkten: $B$: $9 + 4 + 0 = 13$ ✓, $C$: $0 + 8 + 5 = 
 **Spurpunkte** (Schnitt mit den Koordinatenachsen): jeweils zwei Koordinaten 0 setzen.
 $x_1$-Achse: $3x_1 = 13$ → $S_1\left(\tfrac{13}{3}\,|\,0\,|\,0\right)$; $x_2$-Achse: $S_2\left(0\,|\,\tfrac{13}{4}\,|\,0\right)$; $x_3$-Achse: $S_3\left(0\,|\,0\,|\,\tfrac{13}{5}\right)$
 Mit den Spurpunkten kann man die Ebene als Dreieck im Koordinatensystem skizzieren.
+
+**Aufgabe 5.2 (Rückschlüsse aus der Koordinatenform)**
+Beschreibe die besondere Lage der Ebenen im Koordinatensystem, ohne zu rechnen bzw. mit wenig Rechnung.
+a) $E_1:\ x_3 = 2$  b) $E_2:\ x_1 + x_2 = 4$  c) $E_3:\ 2x_1 - x_2 + 3x_3 = 0$  d) $E_4:\ x_2 = 0$  e) $E_5:\ 2x_1 + 3x_2 + 6x_3 = 12$
+
+**Lösung**
+**Was man der Koordinatenform $n_1x_1 + n_2x_2 + n_3x_3 = d$ ansieht:**
+- **Fehlt eine Variable** (Koeffizient 0), ist die Ebene **parallel zur zugehörigen Achse**: Diese Koordinate darf beliebig sein.
+- **Fehlen zwei Variablen**, ist die Ebene **parallel zu einer Koordinatenebene**.
+- **$d = 0$**: Der Ursprung erfüllt die Gleichung → die Ebene geht **durch den Ursprung**.
+- Achsenabschnitte (Spurpunkte) erhält man, indem man zwei Koordinaten 0 setzt.
+
+a) Nur $x_3$ kommt vor; $x_1, x_2$ beliebig → alle Punkte in der Höhe 2. $E_1$ ist **parallel zur $x_1x_2$-Ebene** im Abstand 2 („Stockwerk in 2 m Höhe“).
+b) $x_3$ fehlt → $E_2$ ist **parallel zur $x_3$-Achse** (eine „senkrechte Wand“). Sie schneidet die $x_1x_2$-Ebene in der Geraden durch $(4\,|\,0\,|\,0)$ und $(0\,|\,4\,|\,0)$.
+c) $d = 0$ → $E_3$ enthält den **Ursprung**. Keine Variable fehlt, also keine besondere Parallelität.
+d) $x_2 = 0$ gilt genau für alle Punkte der **$x_1x_3$-Ebene** – $E_4$ ist diese Koordinatenebene selbst.
+e) Spurpunkte: $x_1 = \tfrac{12}{2} = 6$, $x_2 = \tfrac{12}{3} = 4$, $x_3 = \tfrac{12}{6} = 2$ → $S_1(6\,|\,0\,|\,0)$, $S_2(0\,|\,4\,|\,0)$, $S_3(0\,|\,0\,|\,2)$.
+Daraus folgt sofort eine Skizze (Dreieck zwischen den Achsen). Bonus: Abstand zum Ursprung mit der HNF: $|\vec n| = \sqrt{4 + 9 + 36} = 7$, $d = \tfrac{12}{7} \approx 1{,}71$.
 
 ---
 
@@ -292,6 +323,19 @@ Verbindungsvektor der Aufpunkte: $\vec B - \vec A = (2,3,0) - (1,0,2) = (1, 3, -
 $d = \dfrac{|1\cdot2 + 3\cdot(-1) + (-2)\cdot1|}{\sqrt6} = \dfrac{|-3|}{\sqrt6} = \dfrac{3}{\sqrt6} = \dfrac{\sqrt6}{2} \approx 1{,}22$
 (Wäre das Ergebnis 0, würden sich die Geraden schneiden – auch das ist ein Test auf Windschiefe.)
 
+**Aufgabe 8.4 (parallele Geraden)**
+Berechne den Abstand der echt parallelen Geraden $g$ und $h_2$ aus Aufgabe 3b.
+
+**Lösung**
+**Idee:** Parallele Geraden haben überall denselben Abstand. Man wählt daher **einen beliebigen Punkt** der einen Geraden und berechnet seinen Abstand zur anderen Geraden – also eine Punkt-Gerade-Aufgabe wie in 8.2.
+Punkt von $h_2$: $P(0\,|\,0\,|\,0)$; $\ g:\ \vec X = (1, 0, 2) + \lambda\,(1, 1, -1)$
+Allgemeiner Punkt von $g$: $F_\lambda = (1 + \lambda,\ \lambda,\ 2 - \lambda)$, also $\vec{F_\lambda P} = (-1 - \lambda,\ -\lambda,\ -2 + \lambda)$
+Bedingung $\vec{F_\lambda P}\cdot\vec u = 0$:
+$(-1 - \lambda)\cdot1 + (-\lambda)\cdot1 + (-2 + \lambda)\cdot(-1) = -1 - \lambda - \lambda + 2 - \lambda = 1 - 3\lambda = 0 \Rightarrow \lambda = \tfrac13$
+Lotfußpunkt $F\left(\tfrac43\,\big|\,\tfrac13\,\big|\,\tfrac53\right)$, $\ \vec{FP} = \left(-\tfrac43,\ -\tfrac13,\ -\tfrac53\right)$
+$d = \sqrt{\tfrac{16}{9} + \tfrac19 + \tfrac{25}{9}} = \sqrt{\tfrac{42}{9}} = \tfrac{\sqrt{42}}{3} \approx 2{,}16$
+**Überblick Abstände:** Punkt–Ebene: HNF · Punkt–Gerade: Lotfußpunkt · parallele Geraden: auf Punkt–Gerade zurückführen · windschiefe Geraden: Normalenvektor beider Richtungen + HNF.
+
 ---
 
 ## 9 Schnittwinkel
@@ -355,3 +399,48 @@ $\rho = \sqrt{r^2 - d^2} = \sqrt{25 - \tfrac{25}{9}} = \sqrt{\tfrac{200}{9}} = \
 **Mittelpunkt $M'$** = Lotfußpunkt von $M$ auf $E$ (wie in 8.1): Lotgerade $\vec X = (1,-2,3) + \lambda\,(2,-1,2)$ in $E$ einsetzen:
 $2(1 + 2\lambda) - (-2 - \lambda) + 2(3 + 2\lambda) = 10 + 9\lambda = 5 \Rightarrow \lambda = -\tfrac59$
 $M' = \left(1 - \tfrac{10}{9},\ -2 + \tfrac59,\ 3 - \tfrac{10}{9}\right) = \left(-\tfrac19\,\big|\,-\tfrac{13}{9}\,\big|\,\tfrac{17}{9}\right)$
+
+---
+
+## Vertiefung: Anwendung in einem Sachzusammenhang
+
+**Aufgabe A.1 (Glaspyramide)**
+Ein Museum plant eine Glaspyramide mit quadratischer Grundfläche (Einheit: 1 m). Die Eckpunkte sind $A(0\,|\,0\,|\,0)$, $B(8\,|\,0\,|\,0)$, $C(8\,|\,8\,|\,0)$, $D(0\,|\,8\,|\,0)$, die Spitze ist $S(4\,|\,4\,|\,6)$.
+![Schrägbild der Pyramide](Q13/img/III_pyramide.svg)
+a) Berechne das Volumen der Pyramide und die Länge einer Seitenkante.
+b) Bestimme eine Gleichung der Ebene $E$, in der die Seitenfläche $BCS$ liegt, in Koordinatenform.
+c) Berechne den Neigungswinkel der Seitenfläche $BCS$ gegenüber dem Boden auf **zwei verschiedenen Wegen** und vergleiche.
+d) Unter welchem Winkel steigt die Kante $BS$ gegenüber dem Boden an?
+e) Sonnenlicht fällt in Richtung $\vec v = (3, 1, -2)$ ein. Wo liegt der Schatten der Spitze auf dem (ebenen) Boden?
+f) Im Inneren hängt ein Scheinwerfer im Punkt $L(4\,|\,4\,|\,1)$. Wie weit ist er von der Glasfläche $BCS$ entfernt?
+
+**Lösung**
+**Vorgehen bei Sachaufgaben:** Zuerst die Situation in die Mathematik übersetzen (Was ist hier ein Punkt, eine Gerade, eine Ebene?), dann mit den bekannten Verfahren rechnen und das Ergebnis am Schluss **im Sachzusammenhang deuten und auf Plausibilität prüfen**.
+
+a) Grundfläche $G = 8\cdot8 = 64\,\text{m}^2$, Höhe $h = 6\,\text{m}$ (die $x_3$-Koordinate von $S$):
+$V = \tfrac13\cdot G\cdot h = \tfrac13\cdot64\cdot6 = 128\,\text{m}^3$
+Seitenkante $|\vec{BS}| = |(-4, 4, 6)| = \sqrt{16 + 16 + 36} = \sqrt{68} \approx 8{,}25\,\text{m}$ (wegen der Symmetrie sind alle vier Kanten gleich lang).
+
+b) Richtungsvektoren $\vec{BC} = (0, 8, 0)$ und $\vec{BS} = (-4, 4, 6)$. Normalenvektor $\vec n = (a, b, c)$ mit
+$\vec n\cdot\vec{BC} = 8b = 0 \Rightarrow b = 0$ und $\vec n\cdot\vec{BS} = -4a + 6c = 0$ → z. B. $a = 3$, $c = 2$.
+$\vec n = (3, 0, 2)$; mit $B$: $3\cdot8 + 0 = 24$ → $E:\ 3x_1 + 2x_3 = 24$
+Kontrolle: $C$: $24 + 0 = 24$ ✓, $S$: $12 + 12 = 24$ ✓
+Plausibel: $x_2$ fehlt → $E$ ist parallel zur $x_2$-Achse – genau wie die Kante $BC$ (vgl. Aufgabe 5.2).
+
+c) **Weg 1 – Formel für den Winkel zwischen Ebenen:** Der Boden ist die Ebene $x_3 = 0$ mit $\vec n_0 = (0, 0, 1)$:
+$\cos\alpha = \dfrac{|\vec n\cdot\vec n_0|}{|\vec n|\cdot|\vec n_0|} = \dfrac{2}{\sqrt{13}\cdot1} \approx 0{,}555 \Rightarrow \alpha \approx 56{,}3°$
+**Weg 2 – Steigungsdreieck im Querschnitt:** Man schneidet die Pyramide senkrecht zu $BC$ durch die Spitze. Es entsteht ein rechtwinkliges Dreieck vom Mittelpunkt der Grundfläche $M(4\,|\,4\,|\,0)$ zum Mittelpunkt der Kante $BC$, $(8\,|\,4\,|\,0)$, mit waagrechter Kathete 4 und senkrechter Kathete 6:
+$\tan\alpha = \tfrac64 = 1{,}5 \Rightarrow \alpha \approx 56{,}3°$ ✓
+**Vergleich:** Weg 2 ist schneller, funktioniert aber nur, weil die Pyramide so symmetrisch liegt. Weg 1 funktioniert immer – auch bei schiefen Pyramiden.
+
+d) Winkel zwischen Gerade und Ebene → **Sinus** (vgl. Abschnitt 9):
+$\sin\beta = \dfrac{|\vec{BS}\cdot\vec n_0|}{|\vec{BS}|\cdot|\vec n_0|} = \dfrac{6}{\sqrt{68}} \approx 0{,}728 \Rightarrow \beta \approx 46{,}7°$
+Plausibel: Die Kante steigt flacher an als die Seitenfläche (56,3°), weil sie diagonal verläuft und dabei einen längeren waagrechten Weg zurücklegt.
+
+e) Der Lichtstrahl durch $S$ ist die Gerade $\vec X = (4, 4, 6) + t\,(3, 1, -2)$. Schatten = Schnittpunkt mit dem Boden $x_3 = 0$:
+$6 - 2t = 0 \Rightarrow t = 3$ → $S'(4 + 9\,|\,4 + 3\,|\,0) = S'(13\,|\,7\,|\,0)$
+Deutung: $x_1 = 13 > 8$ – der Schatten der Spitze liegt **außerhalb** der Grundfläche, 5 m vor der Kante $BC$.
+
+f) Abstand Punkt–Ebene mit der HNF ($|\vec n| = \sqrt{9 + 4} = \sqrt{13}$):
+$d = \dfrac{|3\cdot4 + 2\cdot1 - 24|}{\sqrt{13}} = \dfrac{10}{\sqrt{13}} \approx 2{,}77\,\text{m}$
+Plausibilitätscheck: In 1 m Höhe liegt die Glasfläche bei $x_1 = \tfrac{24 - 2}{3} \approx 7{,}33$, also $3{,}33\,\text{m}$ waagrecht vom Scheinwerfer entfernt. Der senkrechte (kürzeste) Abstand zur schrägen Fläche muss kleiner sein – 2,77 m passt.

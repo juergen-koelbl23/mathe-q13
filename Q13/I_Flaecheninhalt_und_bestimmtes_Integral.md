@@ -52,6 +52,59 @@ Deutung:
 - $x = 0$: Jede Integralfunktion $I_a$ hat bei der unteren Grenze $a$ eine Nullstelle (Integral über ein Intervall der Breite 0).
 - $x = 2$: Die negative Fläche von 0 bis 1 ($-\tfrac12$) und die positive Fläche von 1 bis 2 ($+\tfrac12$) heben sich genau auf.
 
+**Aufgabe 2.2 (vom Graphen der Funktion auf den Graphen der Integralfunktion schließen)**
+Die Abbildung zeigt den Graphen von $f(x) = x^2 - 4x + 3$.
+![Graph von f](Q13/img/I_integralfunktion_aufgabe.svg)
+a) Begründe **nur anhand des Graphen**, wo die Integralfunktion $I_0(x) = \int_0^x f(t)\,dt$ steigt bzw. fällt und wo sie Extrem- und Wendestellen hat.
+b) Skizziere den Graphen von $I_0$.
+c) Bestätige deine Ergebnisse durch Rechnung.
+
+**Lösung**
+**Idee:** Nach dem Hauptsatz gilt $I_0' = f$. Der gegebene Graph von $f$ ist also der **Ableitungsgraph** von $I_0$. Man liest die bekannten Zusammenhänge zwischen Funktion und Ableitung einfach „rückwärts“:
+
+| am Graphen von $f$ … | … bedeutet für $I_0$ |
+|---|---|
+| $f(x) > 0$ (Graph oberhalb der x-Achse) | $I_0$ steigt |
+| $f(x) < 0$ (Graph unterhalb) | $I_0$ fällt |
+| Nullstelle mit Vorzeichenwechsel von + nach − | Hochpunkt |
+| Nullstelle mit Vorzeichenwechsel von − nach + | Tiefpunkt |
+| Extremstelle von $f$ | Wendestelle von $I_0$ |
+| untere Grenze $a$ | Nullstelle von $I_0$, da $I_0(a) = 0$ |
+
+Anschaulich: Solange $f$ positiv ist, kommt beim „Weiterlaufen“ nach rechts positive Fläche hinzu – die Bilanz wächst. Ist $f$ negativ, wird Fläche abgezogen.
+
+a)
+- $I_0(0) = 0$, weil 0 die untere Grenze ist.
+- Für $x < 1$ ist $f(x) > 0$ → $I_0$ steigt (für $x < 0$ ist $I_0$ daher negativ).
+- Bei $x = 1$ wechselt $f$ von + nach − → **Hochpunkt** von $I_0$.
+- Für $1 < x < 3$ ist $f(x) < 0$ → $I_0$ fällt.
+- Bei $x = 3$ wechselt $f$ von − nach + → **Tiefpunkt** von $I_0$; danach steigt $I_0$ wieder.
+- Der Scheitel von $f$ bei $x = 2$ ist ein Tiefpunkt von $f$ → dort ist die Steigung von $I_0$ am kleinsten → **Wendestelle** von $I_0$.
+- Höhe des Hochpunkts: Fläche zwischen $G_f$ und x-Achse von 0 bis 1 – durch Kästchenzählen etwa $1{,}3$. Die Fläche unterhalb von 1 bis 3 ist etwa gleich groß, also kehrt $I_0$ bei $x = 3$ ungefähr auf 0 zurück.
+
+b) Skizze (rot; gestrichelt zum Vergleich $G_f$):
+![Graph der Integralfunktion](Q13/img/I_integralfunktion_loesung.svg)
+
+c) $I_0(x) = \left[\tfrac13t^3 - 2t^2 + 3t\right]_0^x = \tfrac13x^3 - 2x^2 + 3x = \tfrac13x(x - 3)^2$
+$I_0(1) = \tfrac13 - 2 + 3 = \tfrac43$ → $H\left(1\,\big|\,\tfrac43\right)$; $\ I_0(3) = 0$ → $T(3\,|\,0)$ (doppelte Nullstelle)
+$I_0''(x) = f'(x) = 2x - 4 = 0 \Rightarrow x = 2$, $I_0(2) = \tfrac83 - 8 + 6 = \tfrac23$ → $W\left(2\,\big|\,\tfrac23\right)$ ✓
+
+**Aufgabe 2.3 (Integralfunktion und Stammfunktion unterscheiden)**
+Gegeben ist $f(x) = 2x$.
+a) Zeige, dass $F(x) = x^2 + 1$ eine Stammfunktion, aber keine Integralfunktion von $f$ ist.
+b) Ist $G(x) = x^2 - 4$ eine Integralfunktion von $f$? Gib gegebenenfalls die untere Grenze an.
+
+**Lösung**
+**Der Unterschied:**
+- **Stammfunktion** von $f$: jede Funktion $F$ mit $F' = f$.
+- **Integralfunktion** von $f$: eine Funktion der Form $I_a(x) = \int_a^x f(t)\,dt$.
+Nach dem Hauptsatz ist **jede Integralfunktion eine Stammfunktion**. Umgekehrt gilt das aber **nicht**: Jede Integralfunktion hat (mindestens) eine Nullstelle, nämlich ihre untere Grenze $a$, denn $I_a(a) = 0$. Eine Stammfunktion ohne Nullstelle kann also keine Integralfunktion sein.
+
+a) $F'(x) = 2x = f(x)$ → $F$ ist Stammfunktion.
+$F(x) = x^2 + 1 \ge 1 > 0$ hat keine Nullstelle → $F$ ist **keine** Integralfunktion.
+b) Allgemein: $I_a(x) = \left[t^2\right]_a^x = x^2 - a^2$. Gesucht ist $a$ mit $a^2 = 4$ → $a = 2$ oder $a = -2$.
+$G = I_2 = I_{-2}$ ist also eine Integralfunktion (auch die Nullstellen von $G$ sind $\pm2$ ✓).
+
 ---
 
 ## 3 Der Hauptsatz der Differential- und Integralrechnung
@@ -83,6 +136,23 @@ $F(2) = \displaystyle\int_2^2 \sqrt{t^2+5}\,dt = 0$, da obere und untere Grenze 
 Hauptsatz: Die Ableitung einer Integralfunktion ist der Integrand an der oberen Grenze:
 $F'(x) = \sqrt{x^2 + 5}$, also $F'(2) = \sqrt{4 + 5} = 3$
 Bedeutung: Der Graph von $F$ verläuft durch $(2\,|\,0)$ und hat dort die Steigung 3.
+
+**Aufgabe 3.3 (anschauliche Begründung des Hauptsatzes)**
+Begründe anhand der Abbildung, dass für die Integralfunktion $I_a(x) = \int_a^x f(t)\,dt$ einer stetigen Funktion $f$ gilt: $I_a'(x) = f(x)$. Folgere daraus die Rechenregel $\int_a^b f(x)\,dx = F(b) - F(a)$.
+![Streifen zur Begründung des Hauptsatzes](Q13/img/I_hauptsatz_streifen.svg)
+
+**Lösung**
+**Schritt 1 – Flächenzuwachs:** $I_a(x)$ ist die blaue Fläche von $a$ bis $x$. Verschiebt man die obere Grenze ein kleines Stück $h$ nach rechts, kommt der orange Streifen hinzu:
+$$I_a(x + h) - I_a(x) = \text{Fläche des Streifens}$$
+**Schritt 2 – Näherung durch ein Rechteck:** Ist $h$ klein, ist der Streifen fast ein Rechteck mit Breite $h$ und Höhe $f(x)$:
+$$I_a(x + h) - I_a(x) \approx f(x)\cdot h \quad\Longrightarrow\quad \frac{I_a(x + h) - I_a(x)}{h} \approx f(x)$$
+**Schritt 3 – Grenzübergang:** Links steht der **Differenzenquotient** von $I_a$. Für $h \to 0$ wird der Streifen immer schmaler, seine obere Kante immer „waagrechter“ – die Näherung wird exakt. Der Differenzenquotient geht in die Ableitung über:
+$$I_a'(x) = \lim_{h\to0}\frac{I_a(x + h) - I_a(x)}{h} = f(x)$$
+Die Integralfunktion ist also eine Stammfunktion von $f$.
+
+**Schritt 4 – Rechenregel:** Ist $F$ irgendeine Stammfunktion, unterscheidet sie sich von $I_a$ nur um eine Konstante: $F(x) = I_a(x) + C$. Dann gilt
+$$F(b) - F(a) = \big(I_a(b) + C\big) - \big(\underbrace{I_a(a)}_{=\,0} + C\big) = I_a(b) = \int_a^b f(x)\,dx$$
+Die Konstante $C$ fällt heraus – deshalb darf man **jede** Stammfunktion verwenden.
 
 ---
 
@@ -126,6 +196,34 @@ Bestimme die Stammfunktion von $f(x) = 2x + 3$, deren Graph durch $P(1\,|\,5)$ v
 $F(x) = x^2 + 3x + C$
 Punkt einsetzen: $F(1) = 1 + 3 + C = 5 \Rightarrow C = 1$
 $F(x) = x^2 + 3x + 1$
+
+**Aufgabe 4.3 (Integrationsregeln für verkettete Funktionen)**
+Bestimme jeweils eine Stammfunktion.
+a) $f(x) = \dfrac{2x}{x^2 + 1}$  b) $f(x) = \dfrac{x - 2}{x^2 - 4x + 5}$  c) $f(x) = 2x\,e^{x^2}$  d) $f(x) = x\,e^{-\frac12x^2}$  e) $f(x) = \dfrac{3}{3x + 1}$ ($x > -\tfrac13$)
+f) Berechne $\displaystyle\int_0^1 \frac{2x}{x^2 + 1}\,dx$.
+
+**Lösung**
+**Die beiden Regeln** (laut Lehrplan zusätzlich zur Regel für $f(ax+b)$) entstehen durch **Kettenregel rückwärts**:
+$$\int \frac{g'(x)}{g(x)}\,dx = \ln\lvert g(x)\rvert + C \qquad\qquad \int g'(x)\,e^{g(x)}\,dx = e^{g(x)} + C$$
+Begründung durch Ableiten: $\big(\ln g(x)\big)' = \frac{1}{g(x)}\cdot g'(x)$ und $\big(e^{g(x)}\big)' = e^{g(x)}\cdot g'(x)$.
+**Erkennungsmerkmal:** Im Term steht eine Funktion $g$ **und ihre Ableitung** $g'$ als Faktor (im Zähler bzw. vor dem $e$). Passt nur ein konstanter Faktor nicht, gleicht man ihn aus.
+
+a) Nenner $g(x) = x^2 + 1$, $g'(x) = 2x$ = Zähler ✓ → $F(x) = \ln(x^2 + 1)$ (Betrag unnötig, da $x^2 + 1 > 0$)
+
+b) $g(x) = x^2 - 4x + 5$, $g'(x) = 2x - 4 = 2(x - 2)$. Der Zähler ist nur **die Hälfte** von $g'$:
+$f(x) = \tfrac12\cdot\dfrac{2x - 4}{x^2 - 4x + 5}$ → $F(x) = \tfrac12\ln(x^2 - 4x + 5)$
+(Der Nenner ist immer positiv, da $x^2 - 4x + 5 = (x - 2)^2 + 1$.)
+
+c) Exponent $g(x) = x^2$, $g'(x) = 2x$ steht als Faktor davor ✓ → $F(x) = e^{x^2}$
+
+d) Exponent $g(x) = -\tfrac12x^2$, $g'(x) = -x$. Davor steht $x = -g'(x)$ → Vorzeichen ausgleichen:
+$F(x) = -e^{-\frac12x^2}$ (Kontrolle: $-e^{-\frac12x^2}\cdot(-x) = x\,e^{-\frac12x^2}$ ✓)
+(Diese Funktion begegnet einem bei der Gauß'schen Glockenfunktion in Kapitel II wieder.)
+
+e) $g(x) = 3x + 1$, $g'(x) = 3$ = Zähler ✓ → $F(x) = \ln(3x + 1)$
+(Alternativ mit der Regel für $f(ax+b)$: Stammfunktion von $\tfrac1u$ ist $\ln u$, durch die innere Ableitung 3 teilen, mal Faktor 3 – gleiches Ergebnis.)
+
+f) Mit a): $\left[\ln(x^2 + 1)\right]_0^1 = \ln 2 - \ln 1 = \ln 2 \approx 0{,}693$
 
 ---
 
@@ -251,6 +349,8 @@ Das ist die bekannte Formel „ein Drittel Grundfläche mal Höhe“ – jetzt b
 ---
 
 ## Exkursion: Partielle Integration
+
+> ➕ **Zusatz – über den Lehrplan hinaus:** Die partielle Integration ist im LehrplanPLUS für die 13. Klasse nicht vorgesehen (im Buch eine Exkursion). Sie ist für Interessierte und als Vorbereitung auf ein Studium gedacht.
 
 **Aufgabe E.1** Berechne
 a) $\displaystyle\int x\,e^x\,dx$  b) $\displaystyle\int_0^\pi x\sin x\,dx$  c) $\displaystyle\int_1^e \ln x\,dx$

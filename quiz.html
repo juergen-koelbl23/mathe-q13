@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Quiz Q13</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="quiz/fragen.js"></script>
+<style>
+  :root { --accent: #e8a33d; --accent-dark: #b5741a; --bg: #f7f5f0; --card: #fff; --text: #222; --muted: #666;
+          --ok: #2e7d32; --ok-bg: #e8f5e9; --bad: #c62828; --bad-bg: #ffebee;
+          --lb1: #1f5fbf; --lb2: #8e24aa; --lb3: #00897b; --lb4: #e65100; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { background: var(--accent); color: #fff; padding: .9rem 1.5rem; display: flex; align-items: center; gap: 1rem;
+           box-shadow: 0 2px 6px rgba(0,0,0,.15); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 1.2rem; margin: 0; }
+  header a { margin-left: auto; color: #fff; text-decoration: none; background: rgba(255,255,255,.25); padding: .4rem .9rem; border-radius: 6px; }
+  main { max-width: 760px; margin: 1.5rem auto; padding: 0 1rem; }
+  .card { background: var(--card); border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.07); padding: 1.4rem 1.6rem; margin-bottom: 1rem; }
+  h2 { margin: 0 0 .6rem; }
+  .muted { color: var(--muted); }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 10px; }
+  .btn { background: var(--accent); color: #fff; padding: .75rem 1.3rem; font-weight: 600; font-size: 1rem;
+         box-shadow: 0 2px 0 var(--accent-dark); transition: transform .08s; }
+  .btn:hover { filter: brightness(1.05); } .btn:active { transform: translateY(2px); box-shadow: none; }
+  .btn.secondary { background: #fff; color: var(--accent-dark); border: 2px solid var(--accent); box-shadow: none; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+
+  /* Startseite */
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem; }
+  .topic { text-align: left; background: #fff; border: 3px solid #e5e5e5; padding: .9rem 1rem; border-radius: 12px; transition: .15s; }
+  .topic .t { font-weight: 700; display: block; }
+  .topic .s { font-size: .85rem; color: var(--muted); }
+  .topic .bar { height: 6px; background: #eee; border-radius: 3px; margin-top: .5rem; overflow: hidden; }
+  .topic .bar i { display: block; height: 100%; }
+  .topic.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, #fff); }
+  .topic.on .t::before { content: "✔ "; color: var(--c); }
+  .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .95rem; }
+  .stats b { font-size: 1.3rem; display: block; color: var(--accent-dark); }
+
+  /* Quiz */
+  .hud { display: flex; align-items: center; gap: 1rem; margin-bottom: .6rem; font-weight: 600; }
+  .hud .grow { flex: 1; }
+  .progress { height: 10px; background: #e7e2d8; border-radius: 5px; overflow: hidden; margin-bottom: 1rem; }
+  .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+  .badge { display: inline-block; color: #fff; font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 20px; margin-bottom: .6rem; }
+  .question { font-size: 1.15rem; margin-bottom: 1rem; }
+  .answers { display: grid; gap: .6rem; }
+  .answer { text-align: left; background: #fff; border: 2px solid #ddd; padding: .75rem 1rem; display: flex; gap: .8rem; align-items: center;
+            font-size: 1.02rem; transition: .12s; }
+  .answer:hover:not(:disabled) { border-color: var(--accent); background: #fffaf0; }
+  .answer .k { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #f0ece4; display: grid; place-items: center; font-weight: 700; }
+  .answer.correct { border-color: var(--ok); background: var(--ok-bg); }
+  .answer.correct .k { background: var(--ok); color: #fff; }
+  .answer.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake .3s; }
+  .answer.wrong .k { background: var(--bad); color: #fff; }
+  .answer:disabled { cursor: default; color: inherit; }
+  .feedback { margin-top: 1rem; padding: .9rem 1.1rem; border-radius: 10px; display: none; }
+  .feedback.ok { display: block; background: var(--ok-bg); border-left: 5px solid var(--ok); }
+  .feedback.bad { display: block; background: var(--bad-bg); border-left: 5px solid var(--bad); }
+  .feedback .head { font-weight: 700; margin-bottom: .3rem; }
+  .pop { animation: pop .35s; }
+  @keyframes pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+  @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+  /* Ergebnis */
+  .stars { font-size: 3rem; letter-spacing: .3rem; text-align: center; color: #f2b21b; text-shadow: 0 2px 0 #c98a00; }
+  .big { font-size: 2.6rem; font-weight: 800; text-align: center; color: var(--accent-dark); }
+  table { width: 100%; border-collapse: collapse; margin-top: .6rem; }
+  td, th { padding: .4rem .5rem; border-bottom: 1px solid #eee; text-align: left; }
+  details { margin-top: .5rem; } summary { cursor: pointer; font-weight: 600; }
+  .review { border-top: 1px solid #eee; padding: .6rem 0; }
+  .hidden { display: none !important; }
+  .confetti { position: fixed; top: -12px; width: 10px; height: 14px; z-index: 50; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .8; } }
+  .kbd { font-size: .8rem; color: var(--muted); margin-top: .8rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎯 Mathe-Quiz Q13</h1>
+  <a href="index.html">📘 Zu den Aufgaben</a>
+</header>
+<main>
+
+<!-- ===== Start ===== -->
+<section id="start">
+  <div class="card">
+    <h2>Wähle deine Lernbereiche</h2>
+    <div class="topics" id="topics"></div>
+    <div class="row">
+      <button class="btn" id="go10">▶ Schnelle Runde (10 Fragen)</button>
+      <button class="btn secondary" id="goAll">Alle Fragen der Auswahl</button>
+      <button class="btn secondary" id="goWrong">🔁 Fehler wiederholen</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Deine Statistik</h2>
+    <div class="stats" id="stats"></div>
+    <div class="row"><button class="btn secondary" id="reset" style="font-size:.85rem;padding:.4rem .8rem">Statistik zurücksetzen</button></div>
+  </div>
+</section>
+
+<!-- ===== Quiz ===== -->
+<section id="quiz" class="hidden">
+  <div class="hud">
+    <span id="count"></span><span class="grow"></span>
+    <span id="streak" title="Richtige Antworten in Folge"></span>
+    <span id="points"></span>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="card">
+    <span class="badge" id="badge"></span>
+    <div class="question" id="question"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="row">
+      <button class="btn hidden" id="next">Weiter →</button>
+      <span class="grow"></span>
+      <button class="btn secondary" id="quit" style="font-size:.85rem;padding:.4rem .8rem;margin-left:auto">Runde beenden</button>
+    </div>
+    <div class="kbd">Tastatur: <b>1–4</b> wählt eine Antwort, <b>Enter</b> geht weiter.</div>
+  </div>
+</section>
+
+<!-- ===== Ergebnis ===== -->
+<section id="result" class="hidden">
+  <div class="card">
+    <div class="stars" id="stars"></div>
+    <div class="big" id="percent"></div>
+    <p style="text-align:center" id="message"></p>
+    <table id="breakdown"></table>
+    <div id="reviewWrap"></div>
+    <div class="row">
+      <button class="btn" id="again">Neue Runde</button>
+      <button class="btn secondary" id="retryWrong">🔁 Fehler wiederholen</button>
+      <button class="btn secondary" id="home">Zur Übersicht</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+const LB = {
+  1: { name: "I Integral",          color: "var(--lb1)" },
+  2: { name: "II Normalverteilung", color: "var(--lb2)" },
+  3: { name: "III Geometrie",       color: "var(--lb3)" },
+  4: { name: "IV Anwendungen",      color: "var(--lb4)" },
+};
+const STORE = "mathequiz-q13";
+const $ = id => document.getElementById(id);
+
+// ---------- Speicher (bleibt im Browser erhalten) ----------
+function load() {
+  try { return Object.assign({ wrong: [], stats: {}, best: 0, rounds: 0 }, JSON.parse(localStorage.getItem(STORE))); }
+  catch { return { wrong: [], stats: {}, best: 0, rounds: 0 }; }
+}
+let store = load();
+const save = () => localStorage.setItem(STORE, JSON.stringify(store));
+
+// ---------- Hilfsfunktionen ----------
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+function setMath(el, text) {
+  el.innerHTML = md(text);
+  renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
+}
+function show(id) { ["start", "quiz", "result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); }
+
+// ---------- Startseite ----------
+let selected = new Set([1, 2, 3, 4]);
+function renderStart() {
+  const t = $("topics"); t.innerHTML = "";
+  for (const lb of [1, 2, 3, 4]) {
+    const n = FRAGEN.filter(q => q.lb === lb).length;
+    const st = store.stats[lb] || { a: 0, c: 0 };
+    const pct = st.a ? Math.round(100 * st.c / st.a) : 0;
+    const b = document.createElement("button");
+    b.className = "topic" + (selected.has(lb) ? " on" : "");
+    b.style.setProperty("--c", LB[lb].color);
+    b.innerHTML = `<span class="t">${LB[lb].name}</span><span class="s">${n} Fragen · ${st.a ? pct + " % richtig" : "noch nicht gespielt"}</span>
+                   <div class="bar"><i style="width:${pct}%;background:${LB[lb].color}"></i></div>`;
+    b.onclick = () => { selected.has(lb) ? selected.delete(lb) : selected.add(lb); renderStart(); };
+    t.appendChild(b);
+  }
+  const pool = FRAGEN.filter(q => selected.has(q.lb));
+  const wrongN = FRAGEN.filter(q => store.wrong.includes(q.id)).length;
+  $("go10").disabled = $("goAll").disabled = pool.length === 0;
+  $("goAll").textContent = `Alle Fragen der Auswahl (${pool.length})`;
+  $("goWrong").disabled = wrongN === 0;
+  $("goWrong").textContent = `🔁 Fehler wiederholen (${wrongN})`;
+  const tot = Object.values(store.stats).reduce((s, x) => ({ a: s.a + x.a, c: s.c + x.c }), { a: 0, c: 0 });
+  $("stats").innerHTML = `<div><b>${store.rounds}</b>Runden</div><div><b>${tot.a}</b>Antworten</div>
+    <div><b>${tot.a ? Math.round(100 * tot.c / tot.a) : 0} %</b>richtig</div><div><b>${store.best}</b>Punkte-Rekord</div>`;
+}
+
+// ---------- Quiz ----------
+let round = null;
+function startRound(questions) {
+  round = { qs: shuffle(questions), i: 0, points: 0, streak: 0, bestStreak: 0, results: [] };
+  show("quiz"); renderQuestion();
+}
+function renderQuestion() {
+  const q = round.qs[round.i];
+  $("count").textContent = `Frage ${round.i + 1} / ${round.qs.length}`;
+  $("bar").style.width = (100 * round.i / round.qs.length) + "%";
+  $("points").textContent = `⭐ ${round.points}`;
+  $("streak").textContent = round.streak >= 2 ? `🔥 ${round.streak}` : "";
+  $("badge").textContent = `${LB[q.lb].name} · ${q.thema}`;
+  $("badge").style.background = LB[q.lb].color;
+  setMath($("question"), q.frage);
+  const opts = shuffle([{ t: q.richtig, ok: true }, ...q.falsch.map(t => ({ t, ok: false }))]);
+  const box = $("answers"); box.innerHTML = "";
+  opts.forEach((o, k) => {
+    const b = document.createElement("button");
+    b.className = "answer"; b.dataset.ok = o.ok;
+    b.innerHTML = `<span class="k">${k + 1}</span><span class="txt"></span>`;
+    setMath(b.querySelector(".txt"), o.t);
+    b.onclick = () => answer(b);
+    box.appendChild(b);
+  });
+  $("feedback").className = "feedback"; $("next").classList.add("hidden");
+  round.answered = false;
+}
+function answer(btn) {
+  if (round.answered) return;
+  round.answered = true;
+  const q = round.qs[round.i], ok = btn.dataset.ok === "true";
+  document.querySelectorAll(".answer").forEach(b => { b.disabled = true; if (b.dataset.ok === "true") b.classList.add("correct"); });
+  const st = store.stats[q.lb] || (store.stats[q.lb] = { a: 0, c: 0 });
+  st.a++;
+  let head;
+  if (ok) {
+    st.c++; round.streak++; round.bestStreak = Math.max(round.bestStreak, round.streak);
+    const bonus = round.streak >= 3 ? 5 : 0;
+    round.points += 10 + bonus;
+    head = `✅ Richtig! +10${bonus ? ` · 🔥 ${round.streak}er-Serie +${bonus}` : ""}`;
+    store.wrong = store.wrong.filter(id => id !== q.id);
+  } else {
+    btn.classList.add("wrong"); round.streak = 0;
+    head = "❌ Leider falsch – die richtige Antwort ist grün markiert.";
+    if (!store.wrong.includes(q.id)) store.wrong.push(q.id);
+  }
+  save();
+  round.results.push({ q, ok });
+  const fb = $("feedback");
+  fb.className = "feedback " + (ok ? "ok" : "bad") + " pop";
+  fb.innerHTML = `<div class="head">${head}</div><div class="exp"></div>`;
+  setMath(fb.querySelector(".exp"), q.erklaerung);
+  $("points").textContent = `⭐ ${round.points}`;
+  $("streak").textContent = round.streak >= 2 ? `🔥 ${round.streak}` : "";
+  $("next").textContent = round.i + 1 < round.qs.length ? "Weiter →" : "Zum Ergebnis 🏁";
+  $("next").classList.remove("hidden"); $("next").focus();
+}
+function next() {
+  if (!round.answered) return;
+  round.i++;
+  round.i < round.qs.length ? renderQuestion() : finish();
+}
+
+// ---------- Ergebnis ----------
+function finish() {
+  const n = round.results.length;
+  if (n === 0) { show("start"); renderStart(); return; }
+  const c = round.results.filter(r => r.ok).length, pct = Math.round(100 * c / n);
+  const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
+  store.rounds++;
+  const record = round.points > store.best;
+  if (record) store.best = round.points;
+  save();
+  $("stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+  $("percent").textContent = `${c} / ${n} richtig (${pct} %)`;
+  $("message").innerHTML = ["Nicht aufgeben – schau dir die Erklärungen an und wiederhole deine Fehler! 💪",
+    "Guter Anfang! Mit „Fehler wiederholen“ wird's schnell besser. 👍",
+    "Stark! Nur noch ein paar Lücken. 🚀", "Hervorragend – du bist abiturfit! 🎉"][stars]
+    + `<br>⭐ <b>${round.points} Punkte</b>` + (record ? " – <b>neuer Rekord!</b> 🏆" : "")
+    + (round.bestStreak >= 3 ? ` · längste Serie: 🔥 ${round.bestStreak}` : "");
+  let rows = "<tr><th>Lernbereich</th><th>richtig</th></tr>";
+  for (const lb of [1, 2, 3, 4]) {
+    const r = round.results.filter(x => x.q.lb === lb);
+    if (r.length) rows += `<tr><td>${LB[lb].name}</td><td>${r.filter(x => x.ok).length} / ${r.length}</td></tr>`;
+  }
+  $("breakdown").innerHTML = rows;
+  const wrong = round.results.filter(r => !r.ok);
+  const wrap = $("reviewWrap"); wrap.innerHTML = "";
+  if (wrong.length) {
+    const d = document.createElement("details");
+    d.innerHTML = `<summary>Falsch beantwortete Fragen ansehen (${wrong.length})</summary>`;
+    for (const { q } of wrong) {
+      const div = document.createElement("div"); div.className = "review";
+      div.innerHTML = `<div class="f"></div><div style="color:var(--ok)">✔ <span class="r"></span></div><div class="muted e"></div>`;
+      setMath(div.querySelector(".f"), q.frage); setMath(div.querySelector(".r"), q.richtig); setMath(div.querySelector(".e"), q.erklaerung);
+      d.appendChild(div);
+    }
+    wrap.appendChild(d);
+  }
+  $("retryWrong").disabled = wrong.length === 0;
+  round.lastWrong = wrong.map(r => r.q);
+  show("result");
+  if (stars === 3) confetti();
+}
+function confetti() {
+  const colors = ["#e8a33d", "#1f5fbf", "#8e24aa", "#00897b", "#e65100", "#2e7d32"];
+  for (let i = 0; i < 90; i++) {
+    const p = document.createElement("div"); p.className = "confetti";
+    p.style.left = Math.random() * 100 + "vw"; p.style.background = colors[i % colors.length];
+    p.style.animationDuration = 2 + Math.random() * 2 + "s"; p.style.animationDelay = Math.random() * .6 + "s";
+    document.body.appendChild(p); setTimeout(() => p.remove(), 5000);
+  }
+}
+
+// ---------- Bedienung ----------
+const pool = () => FRAGEN.filter(q => selected.has(q.lb));
+$("go10").onclick = () => startRound(shuffle(pool()).slice(0, 10));
+$("goAll").onclick = () => startRound(pool());
+$("goWrong").onclick = () => startRound(FRAGEN.filter(q => store.wrong.includes(q.id)));
+$("next").onclick = next;
+$("quit").onclick = finish;
+$("again").onclick = () => { show("start"); renderStart(); };
+$("home").onclick = () => { show("start"); renderStart(); };
+$("retryWrong").onclick = () => startRound(round.lastWrong);
+$("reset").onclick = () => { if (confirm("Statistik, Rekord und Fehlerliste wirklich löschen?")) { localStorage.removeItem(STORE); store = load(); renderStart(); } };
+document.addEventListener("keydown", e => {
+  if ($("quiz").classList.contains("hidden")) return;
+  const k = parseInt(e.key);
+  if (k >= 1 && k <= 9) { const b = document.querySelectorAll(".answer")[k - 1]; if (b) answer(b); }
+  if (e.key === "Enter" && round.answered) { e.preventDefault(); next(); }
+});
+renderStart();
+</script>
+</body>
+</html>
