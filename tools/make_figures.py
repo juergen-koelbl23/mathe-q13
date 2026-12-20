@@ -274,3 +274,69 @@ p.curve(c, color=BLUE)
 p.dot(2, c(2)); p.text(2, c(2), "Maximum", RED, "start", dx=8, dy=-6)
 p.dot(4, c(4), ORANGE); p.text(4, c(4), "stärkste Abnahme", "#9a5b00", "start", dx=8, dy=-4)
 p.save("IV_konzentration.svg")
+
+# ======================= V Testaufgaben ===================================
+f17 = lambda x: (x - 3)**2 / 8 + 1
+t17 = lambda x: 0.5 * x - 1
+p = Plot(-1, 8, -1.6, 3.2, xstep=1, ystep=1)
+p.fill(f17, 0, 5, t17, color=ORANGE, opacity=0.35)
+p.curve(f17, -1, 8, BLUE); p.curve(t17, -1, 8, ORANGE)
+p.dot(3, 1); p.text(3, 1, "S(3 | 1)", RED, "middle", dy=-10)
+p.dot(5, 1.5); p.text(5, 1.5, "P(5 | 1,5)", RED, "start", dx=6, dy=-8)
+p.text(6.6, f17(6.6), "G<tspan font-size='10' dy='3'>f</tspan>", BLUE, "start", dx=-30, dy=-6)
+p.text(7.2, t17(7.2), "t", "#9a5b00", "start", dx=6, dy=14)
+p.save("V_17_parabel_tangente.svg")
+
+p = Plot(-4.5, 4.5, -10, 4, xstep=1, ystep=2)
+for tt, col in [(1, GREEN), (2, BLUE), (3, RED)]:
+    if tt == 3:
+        p.fill(lambda x: 0, -3, 3, lambda x: x*x - 9, color=RED, opacity=0.15)
+    p.curve(lambda x, tt=tt: x*x - tt*tt, color=col)
+p.text(-4.3, -6, "t = 1", GREEN); p.text(-4.3, -7.2, "t = 2", BLUE); p.text(-4.3, -8.4, "t = 3", RED)
+p.text(0, -7, "A(3) = 36", RED, "middle")
+p.save("V_18_schar.svg")
+
+v10 = lambda t: 7e-5 * t * (t - 40) * (t - 90)
+p = Plot(0, 95, -4.5, 4.5, xstep=10, ystep=2, xlabel="t in s", ylabel="v in m/s")
+p.curve(v10, 0, 90, BLUE)
+p.text(25, v10(25), "G<tspan font-size='10' dy='3'>v</tspan>", BLUE, "middle", dy=-10)
+p.save("V_10_geschwindigkeit.svg")
+
+H10 = lambda x: 400 + 7e-5 * (x**4/4 - 130*x**3/3 + 1800*x**2)
+p = Plot(0, 95, 340, 470, xstep=10, ystep=20, xlabel="t in s", ylabel="Höhe in m")
+p.seg(0, 400, 95, 400, GRAY, 1.2, "5 4")
+p.curve(H10, 0, 90, GREEN)
+p.dot(40, H10(40)); p.text(40, H10(40), "max. ≈ 452 m", RED, "middle", dy=-10)
+p.dot(69.03, 400); p.text(69.03, 400, "t ≈ 69 s", RED, "start", dx=8, dy=-8)
+p.dot(80, H10(80), ORANGE); p.text(80, H10(80), "≈ 370 m", "#9a5b00", "start", dx=6, dy=4)
+p.save("V_10_hoehe.svg")
+
+e = math.exp
+vA = lambda t: 50 * (1 - e(-0.03 * t))
+vB = lambda t: 70 * (1 - e(-0.09 * (t - 20))) if t >= 20 else 0
+p = Plot(0, 100, 0, 75, xstep=10, ystep=10, xlabel="t in s", ylabel="v in m/s")
+p.seg(0, 50, 100, 50, BLUE, 1, "5 4"); p.seg(0, 70, 100, 70, RED, 1, "5 4")
+p.curve(vA, 0, 100, BLUE); p.curve(vB, 0, 100, RED)
+p.text(97, vA(97), "v<tspan font-size='10' dy='3'>A</tspan>", BLUE, "end", dy=16)
+p.text(97, vB(97), "v<tspan font-size='10' dy='3'>B</tspan>", RED, "end", dy=-8)
+p.save("V_20_geschwindigkeiten.svg")
+
+sA = lambda x: 50 * (x + (e(-0.03 * x) - 1) / 0.03)
+sB = lambda x: 70 * ((x - 20) + (e(-0.09 * (x - 20)) - 1) / 0.09) if x >= 20 else 0
+D = lambda x: sA(x) - sB(x)
+p = Plot(0, 60, -400, 400, xstep=10, ystep=100, xlabel="t in s", ylabel="Abstand in m")
+p.curve(D, 0, 60, GREEN)
+p.dot(25.31, D(25.31)); p.text(25.31, D(25.31), "max. ≈ 303 m bei t ≈ 25,3 s", RED, "start", dx=8, dy=-6)
+p.dot(43.47, 0); p.text(43.47, 0, "z ≈ 43,5 s", RED, "start", dx=8, dy=-8)
+p.save("V_20_abstand.svg")
+
+f13 = lambda x: 0.5 * x + 1
+g13 = lambda x: 1.5 * math.sqrt(max(x - 1, 0))
+p = Plot(0, 4.6, 0, 3.4, xstep=1, ystep=1)
+p.fill(f13, 0, 4, g13, color=BLUE, opacity=0.22)
+p.curve(f13, 0, 4, BLUE); p.curve(g13, 1, 4, GREEN)
+p.seg(4, 0, 4, 3, RED, 2.5); p.seg(0, 0, 0, 1, RED, 2.5)
+p.text(0.45, 0.45, "A₁", "#222", "middle"); p.text(2.0, 1.75, "A₂", "#222", "middle", dy=5)
+p.text(3.0, f13(3), "G<tspan font-size='10' dy='3'>f</tspan>", BLUE, "middle", dy=-10)
+p.text(3.2, g13(3.2), "G<tspan font-size='10' dy='3'>g</tspan>", GREEN, "start", dx=6, dy=14)
+p.save("V_13_schale.svg")
