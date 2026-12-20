@@ -34,6 +34,30 @@
   #content blockquote p { background: transparent; box-shadow: none; padding: .4rem 0; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
   .error { color: #b00020; background: #fff; padding: 1rem; border-radius: 8px; }
+  /* Smartphones / schmale Bildschirme */
+  @media (max-width: 700px) {
+    header { padding: .5rem .7rem; gap: .4rem .5rem; }
+    header h1 { font-size: 1rem; order: 1; }
+    .tools { order: 2; gap: .3rem; }
+    .tools button { padding: .35rem .6rem; font-size: .85rem; white-space: nowrap; }
+    #printTasks, #printSol { display: none; }
+    nav { order: 3; width: 100%; display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    nav::-webkit-scrollbar { display: none; }
+    nav button { flex: none; white-space: nowrap; padding: .35rem .7rem; font-size: .85rem; }
+    main { margin: 1rem auto; padding: 0 .6rem; }
+    #content h1 { font-size: 1.5rem; }
+    #content h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+    #content p { padding: .7rem .8rem; }
+  }
+  /* Handy im Querformat: wenig Höhe -> Kopfleiste nicht festhalten */
+  @media (max-height: 500px) {
+    header { position: static; padding: .5rem .8rem; }
+    #printTasks, #printSol { display: none; }
+  }
+  /* Lange Formeln/Tabellen nicht über den Rand hinausragen lassen */
+  #content p, #content li { overflow-x: auto; overflow-wrap: break-word; }
+  #content table { display: block; overflow-x: auto; max-width: 100%; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   @media print {
     header { display: none; }
     body { background: #fff; }

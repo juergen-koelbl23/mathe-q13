@@ -78,6 +78,18 @@
   .confetti { position: fixed; top: -12px; width: 10px; height: 14px; z-index: 50; pointer-events: none; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .8; } }
   .kbd { font-size: .8rem; color: var(--muted); margin-top: .8rem; }
+  .question, .answer .txt, .feedback, .review { overflow-x: auto; overflow-wrap: break-word; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  @media (max-width: 700px) {
+    header { padding: .6rem .8rem; }
+    header h1 { font-size: 1rem; }
+    header a { padding: .3rem .6rem; font-size: .85rem; white-space: nowrap; }
+    main { margin: 1rem auto; padding: 0 .6rem; }
+    .card { padding: 1rem; }
+    .question { font-size: 1.05rem; }
+    .big { font-size: 1.8rem; }
+    .kbd { display: none; }   /* auf dem Handy gibt es keine Tastatur-Kürzel */
+  }
 </style>
 </head>
 <body>
